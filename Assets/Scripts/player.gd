@@ -12,5 +12,23 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var input_direction = Input.get_vector("Left", "Right", "Up", "Down")
 	position += input_direction * SPEED * delta
-		
+	if input_direction != Vector2(0, 0):
+		if abs(input_direction.x) > abs(input_direction.y):
+			if input_direction.x > 0:
+				if direction != "right":
+					direction = "right"
+					animated_sprite_2d.play("Run right")
+			else:
+				if direction != "left":
+					direction = "left"
+					animated_sprite_2d.play("Run left")
+		else:
+			if input_direction.y > 0:
+				if direction != "down":
+					direction = "down"
+					animated_sprite_2d.play("Run down")
+			else:
+				if direction != "up":
+					direction = "up"
+					animated_sprite_2d.play("Run up")
 		
