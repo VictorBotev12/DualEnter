@@ -31,4 +31,6 @@ func _process(delta: float) -> void:
 				if direction != "up":
 					direction = "up"
 					animated_sprite_2d.play("Run up")
-		
+	else:
+		var idle_anim_name = "Idle " + direction
+		animated_sprite_2d.play(idle_anim_name)
