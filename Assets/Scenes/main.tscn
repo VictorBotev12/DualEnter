@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://dqkgs1ni1kv3p" path="res://Assets/Scripts/main.gd" id="1_elf4b"]
 [ext_resource type="PackedScene" uid="uid://bjg205u5tumeu" path="res://Assets/Scenes/room1.tscn" id="1_l26l0"]
 [ext_resource type="PackedScene" uid="uid://chmxqvhn7ei2" path="res://Assets/Scenes/player.tscn" id="2_qplxx"]
+[ext_resource type="Texture2D" uid="uid://dy8q2r2ot8tmj" path="res://Assets/Sprites/speech.png" id="4_guoxd"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_guoxd"]
+texture = ExtResource("4_guoxd")
 
 [node name="Main" type="Node2D" unique_id=2103407338]
 script = ExtResource("1_elf4b")
@@ -11,3 +15,36 @@ script = ExtResource("1_elf4b")
 
 [node name="Player" parent="." unique_id=144067883 instance=ExtResource("2_qplxx")]
 position = Vector2(473, 280)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=10943139]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1717214159]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 49.0
+offset_top = -315.0
+offset_right = -39.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(40, 200)
+theme_override_styles/panel = SubResource("StyleBoxTexture_guoxd")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1112215468]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1054377480]
+offset_left = 196.0
+offset_top = 446.0
+offset_right = 1023.0
+offset_bottom = 570.0
+theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/bold_font_size = 22
+theme_override_font_sizes/bold_italics_font_size = 22
+theme_override_font_sizes/italics_font_size = 22
+theme_override_font_sizes/mono_font_size = 22
+bbcode_enabled = true
+text = "Herro Everynyan how are you? fine tsank yu"
