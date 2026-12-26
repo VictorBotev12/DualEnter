@@ -501,7 +501,10 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Player" type="Area2D" unique_id=897249881]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jp3cw"]
+size = Vector2(34, 30.5)
+
+[node name="Player" type="CharacterBody2D" unique_id=144067883]
 script = ExtResource("1_jp3cw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1184631714]
@@ -510,3 +513,7 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_ecf78")
 animation = &"Idle down"
 autoplay = "Idle down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1123409931]
+position = Vector2(0, 21.25)
+shape = SubResource("RectangleShape2D_jp3cw")

@@ -1,4 +1,4 @@
-extends Area2D
+extends CharacterBody2D
 @onready var animated_sprite_2d : AnimatedSprite2D = $AnimatedSprite2D
 
 const SPEED = 500
@@ -11,7 +11,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var input_direction = Input.get_vector("Left", "Right", "Up", "Down")
-	position += input_direction * SPEED * delta
+	velocity = input_direction * SPEED
 	if input_direction != Vector2(0, 0):
 		if abs(input_direction.x) > abs(input_direction.y):
 			if input_direction.x > 0:
@@ -38,3 +38,6 @@ func _process(delta: float) -> void:
 	else:
 		var idle_anim_name = "Idle " + direction
 		animated_sprite_2d.play(idle_anim_name)
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.y = move_toward(velocity.y, 0, SPEED)
+	move_and_slide()
