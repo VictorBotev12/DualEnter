@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="DualEnter"
+run/main_scene="uid://07hjecr5ho85"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
