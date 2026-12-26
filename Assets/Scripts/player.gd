@@ -17,19 +17,23 @@ func _process(delta: float) -> void:
 			if input_direction.x > 0:
 				if direction != "right":
 					direction = "right"
+				if animated_sprite_2d.animation != "Run right":
 					animated_sprite_2d.play("Run right")
 			else:
 				if direction != "left":
 					direction = "left"
+				if animated_sprite_2d.animation != "Run left":
 					animated_sprite_2d.play("Run left")
 		else:
 			if input_direction.y > 0:
 				if direction != "down":
 					direction = "down"
+				if animated_sprite_2d.animation != "Run down":
 					animated_sprite_2d.play("Run down")
 			else:
 				if direction != "up":
 					direction = "up"
+				if animated_sprite_2d.animation != "Run up":
 					animated_sprite_2d.play("Run up")
 	else:
 		var idle_anim_name = "Idle " + direction
