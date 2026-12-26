@@ -1,5 +1,5 @@
 extends Area2D
-class_name door
+class_name Door
 signal enter_door(scene_path: String, spawn_point: String)
 
 @export var scene_path: String

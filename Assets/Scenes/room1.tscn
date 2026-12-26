@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d2vqtlwyiu5fh" path="res://Assets/Sprites/Valley Ruin Asset Pack V0.3/Tiles Maps/Sand plus.png" id="8_xd255"]
 [ext_resource type="Texture2D" uid="uid://io6ytvqhvi1" path="res://Assets/Sprites/Valley Ruin Asset Pack V0.3/Tiles Maps/SandTile.png" id="9_1v868"]
 [ext_resource type="Texture2D" uid="uid://btdju7ecwmdmy" path="res://Assets/Sprites/Valley Ruin Asset Pack V0.3/FlowerAndGrass.png" id="10_jwkt3"]
+[ext_resource type="PackedScene" uid="uid://csxv7rdl0cocs" path="res://Assets/Scenes/door.tscn" id="10_qlskq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cabt0"]
 texture = ExtResource("2_qlskq")
@@ -522,3 +523,8 @@ position = Vector2(109, 132)
 
 [node name="EastExit" type="Marker2D" parent="." unique_id=760855877]
 position = Vector2(1066, 317)
+
+[node name="Door" parent="." unique_id=1495422590 instance=ExtResource("10_qlskq")]
+position = Vector2(1229, 323)
+scene_path = "res://Assets/Scenes/room2.tscn"
+spawn_point = "DefaultSpawn"

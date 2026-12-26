@@ -1,7 +1,9 @@
 extends Node2D
+@onready var player: CharacterBody2D = $Player
 var current_level_root : Node = null
 var level_path = "res://Assets/Scenes/room1.tscn"
-# Called when the node enters the scene tree for the first time.
+var spawn_point = "DefaultSpawn"
+
 func _ready() -> void:
 	current_level_root = get_node("LevelRoot")
 	load_level()
@@ -15,13 +17,18 @@ func load_level() -> void:
 	current_level_root = load(level_path).instantiate()
 	add_child(current_level_root)
 	current_level_root.name = "LevelRoot"
+	var spawn = current_level_root.get_node_or_null(spawn_point)
+	player.global_position = spawn.global_position
 	setup_level()
 	
 
 func setup_level() -> void:
-	var exit = $LevelRoot.get_node_or_null("Exit")
-	if exit:
-		exit.body_entered.connect(_on_exit_body_entered)
+	for child in current_level_root.find_children("*", "Area2D"):
+		if child is Door:
+			child.enter_door.connect(_on_exit_body_entered)
+	
 
-func _on_exit_body_entered() -> void:
-	pass
+func _on_exit_body_entered(target_scene: String, target_spawn_point: String) -> void:
+	level_path = target_scene
+	spawn_point = target_spawn_point
+	call_deferred("load_level")
