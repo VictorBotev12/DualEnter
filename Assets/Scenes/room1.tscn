@@ -545,5 +545,23 @@ message = Array[String](["A pair of flowers!", "Beautiful flowers!"])
 position = Vector2(256, 507.00003)
 scale = Vector2(2, 3)
 
+[node name="Interactable3" parent="." unique_id=526786647 instance=ExtResource("11_mo1cc")]
+position = Vector2(770, 485)
+scale = Vector2(2, 2)
+message = Array[String](["A lily of the valley", "For some unknown reason you fell a strange connection to it", "Wait, that's not how a lily of the valley looks", "But that name is just... stuck in your mind..."])
+
+[node name="CollisionShape2D" parent="Interactable3" index="0" unique_id=532433995]
+position = Vector2(7.5, 7.5)
+
+[node name="Interactable4" parent="." unique_id=1080448796 instance=ExtResource("11_mo1cc")]
+position = Vector2(566, 571)
+scale = Vector2(2, 1)
+message = Array[String](["How did you end up here?", "And how would flowers help you understand?", "?!", "You feel like you are forgetting something", "Almost remembered, but not quite enough"])
+
+[node name="CollisionShape2D" parent="Interactable4" index="0" unique_id=532433995]
+position = Vector2(13, 3)
+
 [editable path="Interactable"]
 [editable path="Interactable2"]
+[editable path="Interactable3"]
+[editable path="Interactable4"]

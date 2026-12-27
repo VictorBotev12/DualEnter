@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://io6ytvqhvi1" path="res://Assets/Sprites/Valley Ruin Asset Pack V0.3/Tiles Maps/SandTile.png" id="8_saeyj"]
 [ext_resource type="Texture2D" uid="uid://btdju7ecwmdmy" path="res://Assets/Sprites/Valley Ruin Asset Pack V0.3/FlowerAndGrass.png" id="9_p3aen"]
 [ext_resource type="PackedScene" uid="uid://csxv7rdl0cocs" path="res://Assets/Scenes/door.tscn" id="10_b35bo"]
+[ext_resource type="PackedScene" uid="uid://dw68j74ni1ngg" path="res://Assets/Scenes/interactable.tscn" id="11_84bnm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cabt0"]
 texture = ExtResource("1_y6rvp")
@@ -528,3 +529,23 @@ position = Vector2(1082, 316)
 position = Vector2(-70, 306)
 scene_path = "res://Assets/Scenes/room1.tscn"
 spawn_point = "EastExit"
+
+[node name="Interactable" parent="." unique_id=1491539133 instance=ExtResource("11_84bnm")]
+position = Vector2(116, 518)
+scale = Vector2(4.5, 4.5)
+message = Array[String](["Why are there fences around the flowers now?", "Could someone be living nearby?"])
+
+[node name="Interactable2" parent="." unique_id=777908147 instance=ExtResource("11_84bnm")]
+position = Vector2(397, 462)
+scale = Vector2(4.5, 4.5)
+message = Array[String](["The soil just around this hyacinth is ever so slightly moist."])
+
+[node name="Interactable3" parent="." unique_id=1604582543 instance=ExtResource("11_84bnm")]
+position = Vector2(625, 335)
+scale = Vector2(4.5, 4.5)
+message = Array[String](["Smells like a spring many years ago"])
+
+[node name="Interactable4" parent="." unique_id=1553611998 instance=ExtResource("11_84bnm")]
+position = Vector2(976, 237)
+scale = Vector2(4.5, 4.5)
+message = Array[String](["Now THIS is a lily of the valley", "It's appearance makes you remember a bit about youself.", "You used to live an average house with a garden in the backyard", "You used to love tending to all flowers, but one stood out as your favorite.", "The lily of the valley."])
