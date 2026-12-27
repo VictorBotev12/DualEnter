@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bjg205u5tumeu" path="res://Assets/Scenes/room1.tscn" id="1_l26l0"]
 [ext_resource type="PackedScene" uid="uid://chmxqvhn7ei2" path="res://Assets/Scenes/player.tscn" id="2_qplxx"]
 [ext_resource type="Texture2D" uid="uid://dy8q2r2ot8tmj" path="res://Assets/Sprites/speech.png" id="4_guoxd"]
+[ext_resource type="Script" uid="uid://dmllw83j1q3ly" path="res://Assets/Scripts/dialogue.gd" id="4_rvsrt"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_guoxd"]
 texture = ExtResource("4_guoxd")
@@ -17,6 +18,7 @@ script = ExtResource("1_elf4b")
 position = Vector2(473, 280)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=10943139]
+script = ExtResource("4_rvsrt")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1717214159]
 anchors_preset = 12

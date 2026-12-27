@@ -1,5 +1,7 @@
 extends Node2D
 @onready var player: CharacterBody2D = $Player
+@onready var text_panel: PanelContainer = $CanvasLayer/PanelContainer
+@onready var texy_label: RichTextLabel = $CanvasLayer/RichTextLabel
 var current_level_root : Node = null
 var level_path = "res://Assets/Scenes/room1.tscn"
 var spawn_point = "DefaultSpawn"
