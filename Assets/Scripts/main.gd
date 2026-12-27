@@ -1,7 +1,7 @@
 extends Node2D
 @onready var player: CharacterBody2D = $Player
 @onready var text_panel: PanelContainer = $CanvasLayer/PanelContainer
-@onready var texy_label: RichTextLabel = $CanvasLayer/RichTextLabel
+@onready var text_label: RichTextLabel = $CanvasLayer/RichTextLabel
 var current_level_root : Node = null
 var level_path = "res://Assets/Scenes/room1.tscn"
 var spawn_point = "DefaultSpawn"
@@ -9,6 +9,9 @@ var spawn_point = "DefaultSpawn"
 func _ready() -> void:
 	current_level_root = get_node("LevelRoot")
 	load_level()
+	Global.dialogue_advanced.connect(advance_dialogue)
+	Global.dialogue_closed.connect(close_dialogue_box)
+	close_dialogue_box()
 
 func load_level() -> void:
 	if current_level_root:
@@ -34,3 +37,14 @@ func _on_exit_body_entered(target_scene: String, target_spawn_point: String) -> 
 	level_path = target_scene
 	spawn_point = target_spawn_point
 	call_deferred("load_level")
+
+func advance_dialogue(text: String) -> void:
+	text_panel.show()
+	text_label.text = text
+	text_label.show()
+	print(text)
+	
+func close_dialogue_box() -> void:
+	text_panel.hide()
+	text_label.hide()
+	print("hidden")

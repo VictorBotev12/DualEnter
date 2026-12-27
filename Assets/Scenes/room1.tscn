@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://io6ytvqhvi1" path="res://Assets/Sprites/Valley Ruin Asset Pack V0.3/Tiles Maps/SandTile.png" id="9_1v868"]
 [ext_resource type="Texture2D" uid="uid://btdju7ecwmdmy" path="res://Assets/Sprites/Valley Ruin Asset Pack V0.3/FlowerAndGrass.png" id="10_jwkt3"]
 [ext_resource type="PackedScene" uid="uid://csxv7rdl0cocs" path="res://Assets/Scenes/door.tscn" id="10_qlskq"]
+[ext_resource type="PackedScene" uid="uid://dw68j74ni1ngg" path="res://Assets/Scenes/interactable.tscn" id="11_mo1cc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cabt0"]
 texture = ExtResource("2_qlskq")
@@ -528,3 +529,21 @@ position = Vector2(1066, 317)
 position = Vector2(1229, 323)
 scene_path = "res://Assets/Scenes/room2.tscn"
 spawn_point = "DefaultSpawn"
+
+[node name="Interactable" parent="." unique_id=1491539133 instance=ExtResource("11_mo1cc")]
+position = Vector2(125, 334)
+message = Array[String](["A beautiful sunflower"])
+
+[node name="CollisionShape2D" parent="Interactable" index="0" unique_id=532433995]
+position = Vector2(-9, -10)
+scale = Vector2(2, 3)
+
+[node name="Interactable2" parent="." unique_id=1536959851 instance=ExtResource("11_mo1cc")]
+message = Array[String](["A pair of flowers!", "Beautiful flowers!"])
+
+[node name="CollisionShape2D" parent="Interactable2" index="0" unique_id=532433995]
+position = Vector2(256, 507.00003)
+scale = Vector2(2, 3)
+
+[editable path="Interactable"]
+[editable path="Interactable2"]

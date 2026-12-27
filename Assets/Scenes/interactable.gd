@@ -10,13 +10,16 @@ func _ready() -> void:
 func on_player_confirm() -> void:
 	if player_is_inside and current_line < message.size():
 		Global.advance_dialogue(message[current_line])
-	else:
+		current_line += 1
+	elif player_is_inside:
 		current_line = 0
 		Global.close_dialogue_box()
 
 func _on_body_entered(body: Node2D) -> void:
-	player_is_inside = true
+	if body.name == "Player":
+		player_is_inside = true
 
 
 func _on_body_exited(body: Node2D) -> void:
-	player_is_inside = false
+	if body.name == "Player":
+		player_is_inside = false

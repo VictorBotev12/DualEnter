@@ -1,6 +1,5 @@
 extends CharacterBody2D
 @onready var animated_sprite_2d : AnimatedSprite2D = $AnimatedSprite2D
-
 const SPEED = 500
 var direction = "down"
 # Called when the node enters the scene tree for the first time.
@@ -10,6 +9,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("confirm"):
+		Global.player_confirm()
 	var input_direction = Input.get_vector("Left", "Right", "Up", "Down")
 	velocity = input_direction * SPEED
 	if input_direction != Vector2(0, 0):
